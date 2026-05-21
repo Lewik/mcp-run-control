@@ -1,10 +1,17 @@
 <idea-plugin>
-    <id>dev.lewik.jetbrains-mcp-run-control</id>
-    <name>JetBrains MCP Run Control</name>
+    <id>dev.lewik.mcp-run-control</id>
+    <name>MCP Run Control</name>
     <vendor>Lewik</vendor>
 
     <description><![CDATA[
-        Adds run-process control tools to JetBrains MCP Server.
+        Adds MCP tools for stopping IDE run configurations.
+        <p>
+            This plugin is a temporary bridge for MCP clients that need to stop and restart long-running IDE run configurations until native support is available upstream.
+        </p>
+        <p>
+            Tracks upstream request:
+            <a href="https://youtrack.jetbrains.com/issue/IJPL-214387">IJPL-214387</a>.
+        </p>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
@@ -14,4 +21,3 @@
         <mcpToolset implementation="dev.lewik.jetbrainsmcp.runcontrol.RunControlToolset"/>
     </extensions>
 </idea-plugin>
-

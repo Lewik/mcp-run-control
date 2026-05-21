@@ -5,4 +5,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "jetbrains-mcp-run-control"
+rootProject.name = "mcp-run-control"

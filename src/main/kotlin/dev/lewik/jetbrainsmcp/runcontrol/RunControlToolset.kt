@@ -3,13 +3,13 @@ package dev.lewik.jetbrainsmcp.runcontrol
 import com.intellij.execution.ExecutionManager
 import com.intellij.execution.impl.ExecutionManagerImpl
 import com.intellij.execution.ui.RunContentDescriptor
+import com.intellij.execution.ui.RunContentManager
 import com.intellij.mcpserver.McpToolset
 import com.intellij.mcpserver.annotations.McpDescription
 import com.intellij.mcpserver.annotations.McpTool
 import com.intellij.mcpserver.util.buildSessionId
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.project.ProjectManager
-import com.intellij.openapi.util.Condition
 
 class RunControlToolset : McpToolset {
     @McpTool
@@ -40,10 +40,7 @@ class RunControlToolset : McpToolset {
             return errorJson("Pass sessionId or configurationName.")
         }
 
-        val matches = runningSessions().filter { session ->
-            (requestedSessionId.isBlank() || session.sessionId == requestedSessionId) &&
-                (requestedConfigurationName.isBlank() || session.names.contains(requestedConfigurationName))
-        }
+        val matches = matchingRunningSessions(requestedSessionId, requestedConfigurationName)
 
         if (matches.isEmpty()) {
             return errorJson(
@@ -71,7 +68,7 @@ class RunControlToolset : McpToolset {
     private fun runningSessions(): List<RunningSession> {
         return ProjectManager.getInstance().openProjects.flatMap { project ->
             val executionManager = ExecutionManager.getInstance(project)
-            executionManager.getRunningDescriptors(Condition { true })
+            RunContentManager.getInstance(project).getAllDescriptors()
                 .filter { descriptor ->
                     descriptor.processHandler?.let { !it.isProcessTerminated && !it.isProcessTerminating } == true
                 }
@@ -96,9 +93,18 @@ class RunControlToolset : McpToolset {
             configurationName = configurationName,
             displayName = displayName,
             executorIds = executorIds,
-            pid = processHandler?.nativePid?.getNow(null),
             descriptor = this,
         )
+    }
+
+    private fun matchingRunningSessions(
+        requestedSessionId: String,
+        requestedConfigurationName: String,
+    ): List<RunningSession> {
+        return runningSessions().filter { session ->
+            (requestedSessionId.isBlank() || session.sessionId == requestedSessionId) &&
+                (requestedConfigurationName.isBlank() || session.names.contains(requestedConfigurationName))
+        }
     }
 
     private data class RunningSession(
@@ -108,7 +114,6 @@ class RunControlToolset : McpToolset {
         val configurationName: String?,
         val displayName: String?,
         val executorIds: List<String>,
-        val pid: Long?,
         val descriptor: RunContentDescriptor,
     ) {
         val names: Set<String> = setOfNotNull(configurationName, displayName)
@@ -129,9 +134,6 @@ class RunControlToolset : McpToolset {
             append(",")
             append("\"executorIds\":")
             append(executorIds.joinToString(prefix = "[", postfix = "]") { "\"${escapeJson(it)}\"" })
-            append(",")
-            append("\"pid\":")
-            append(pid ?: "null")
             append("}")
         }
     }
