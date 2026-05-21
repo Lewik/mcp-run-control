@@ -1,0 +1,17 @@
+<idea-plugin>
+    <id>dev.lewik.jetbrains-mcp-run-control</id>
+    <name>JetBrains MCP Run Control</name>
+    <vendor>Lewik</vendor>
+
+    <description><![CDATA[
+        Adds run-process control tools to JetBrains MCP Server.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.mcpServer</depends>
+
+    <extensions defaultExtensionNs="com.intellij.mcpServer">
+        <mcpToolset implementation="dev.lewik.jetbrainsmcp.runcontrol.RunControlToolset"/>
+    </extensions>
+</idea-plugin>
+
