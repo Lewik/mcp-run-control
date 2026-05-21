@@ -1,5 +1,11 @@
 # MCP Run Control
 
+[![JetBrains Marketplace](https://img.shields.io/badge/JetBrains%20Marketplace-31901-000000?logo=jetbrains)](https://plugins.jetbrains.com/plugin/31901-mcp-run-control)
+[![Downloads](https://img.shields.io/jetbrains/plugin/d/31901.svg)](https://plugins.jetbrains.com/plugin/31901-mcp-run-control)
+[![Build](https://github.com/Lewik/mcp-run-control/actions/workflows/build.yml/badge.svg)](https://github.com/Lewik/mcp-run-control/actions/workflows/build.yml)
+[![License](https://img.shields.io/github/license/Lewik/mcp-run-control.svg)](LICENSE)
+[![YouTrack](https://img.shields.io/badge/YouTrack-IJPL--214387-000000?logo=jetbrains)](https://youtrack.jetbrains.com/issue/IJPL-214387)
+
 Small IntelliJ Platform plugin that extends the bundled MCP Server with run-process control tools.
 
 This is a temporary workaround for [IJPL-214387](https://youtrack.jetbrains.com/issue/IJPL-214387). Once JetBrains ships native MCP run-control support, this plugin should be considered obsolete.
